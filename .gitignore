@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs / cache
+*.log
+.cache/
+.pytest_cache/
+
+# Dataset - keep folder structure, ignore large/raw data
+dataset/raw/*
+!dataset/raw/.gitkeep
+dataset/processed/*
+!dataset/processed/.gitkeep
+
+# Model weights / checkpoints
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+checkpoints/
+weights/
+
+# Generated outputs
+outputs/
+results/
+generated/
+runs/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Backend
+backend/.venv/
+
+# Temporary files
+*.tmp
+*.temp

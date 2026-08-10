@@ -1,0 +1,3 @@
+# Keep this lightweight initially.
+# Add project dependencies as implementation progresses.
+pytest>=8.0
