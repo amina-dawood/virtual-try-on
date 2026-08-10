@@ -6,8 +6,8 @@ This repository contains the Final Year Design Project (FYDP) implementation for
 
 ## Team
 
-- Amina Dawood — Product Owner / Synthesis & Evaluation
-- Fizza Fatima — Scrum Master / Dataset & Segmentation
+- Amina Dawood: Product Owner / Synthesis & Evaluation
+- Fizza Fatima: Scrum Master / Dataset & Segmentation
 - Supervisor: Dr Muhammad Farooq
 - Group ID: BSEF23-19
 
