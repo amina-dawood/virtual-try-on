@@ -1,0 +1,17 @@
+# Colab preprocessing dependencies. Detectron2 is installed separately by the notebook.
+huggingface_hub>=0.23
+onnxruntime>=1.18,<2
+opencv-python-headless>=4.8
+pillow>=10
+numpy
+pandas
+tqdm
+matplotlib
+scipy
+fvcore
+iopath
+omegaconf
+pycocotools
+ninja
+fashn-human-parser
+av

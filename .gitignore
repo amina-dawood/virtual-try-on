@@ -2,15 +2,18 @@
 __pycache__/
 *.py[cod]
 *.so
-.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 .venv/
 venv/
 env/
 
-# Environment / secrets
-.env
-.env.*
-!.env.example
+# Jupyter
+.ipynb_checkpoints/
 
 # IDE / OS
 .vscode/
@@ -18,42 +21,74 @@ env/
 .DS_Store
 Thumbs.db
 
-# Jupyter
-.ipynb_checkpoints/
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+kaggle.json
 
-# Logs / cache
-*.log
-.cache/
-.pytest_cache/
-
-# Dataset - keep folder structure, ignore large/raw data
-dataset/raw/*
-!dataset/raw/.gitkeep
-dataset/processed/*
-!dataset/processed/.gitkeep
-
-# Model weights / checkpoints
+# ML model weights / checkpoints
 *.ckpt
 *.pth
 *.pt
+*.bin
 *.safetensors
+*.onnx
+*.pkl
+*.engine
 checkpoints/
+ckpt/
 weights/
+models/
 
-# Generated outputs
+# Hugging Face / model caches
+.cache/
+hf_cache/
+huggingface/
+
+# Datasets - never commit raw/private data
+/data/
+data/
+dataset/
+datasets/
+raw/
+processed/
+train/image/
+train/cloth/
+train/agnostic-mask/
+train/image-densepose/
+test/image/
+test/cloth/
+test/agnostic-mask/
+test/image-densepose/
+
+# Runtime outputs / bulk generated images
 outputs/
-results/
-generated/
+output/
 runs/
+wandb/
+lightning_logs/
+*.tiff
+*.tif
+results/**/*.jpg
+results/**/*.jpeg
+results/**/*.png
+results/**/*.webp
 
-# Frontend
-frontend/node_modules/
-frontend/dist/
-frontend/build/
+# Archives generated from data/results
+*.tar
+*.tar.gz
+*.7z
+# ZIPs are usually runtime data bundles; explicitly allow docs/source zips only if needed.
+*.zip
 
-# Backend
-backend/.venv/
+# Kaggle/Colab temporary artifacts
+/kaggle/
+/content/
 
-# Temporary files
-*.tmp
-*.temp
+# Local logs
+*.log
