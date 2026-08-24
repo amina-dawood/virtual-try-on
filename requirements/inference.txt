@@ -1,0 +1,14 @@
+# Install a CUDA-compatible PyTorch/torchvision build supplied by Kaggle or your GPU environment separately.
+# Do NOT blindly downgrade/replace PyTorch on Kaggle.
+huggingface_hub==0.20.3
+diffusers==0.25.0
+transformers==4.36.2
+accelerate==0.25.0
+peft==0.7.1
+einops==0.7.0
+safetensors==0.4.5
+numpy
+pandas
+Pillow
+matplotlib
+scipy
