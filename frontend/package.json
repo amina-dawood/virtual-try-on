@@ -1,0 +1,13 @@
+{
+  "name": "pkvton-tryon-studio",
+  "version": "0.7.0",
+  "private": true,
+  "description": "TypeScript & Modular CSS Virtual Try-On Studio for Pakistani Traditional Clothing (BSEF23-19)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
