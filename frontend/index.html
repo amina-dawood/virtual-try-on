@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PK-VTON Studio — Pakistani Traditional Virtual Try-On (BSEF23-19)</title>
+  <link rel="stylesheet" href="./styles/studio.css" />
+</head>
+<body>
+  <main class="studio-shell">
+    <header class="studio-header">
+      <div>
+        <h1>PK-VTON Try-On Studio</h1>
+        <p>Diffusion-Based Virtual Try-On for Pakistani Traditional Clothing (768&times;1024)</p>
+      </div>
+      <span class="studio-badge">Group BSEF23-19 &middot; E7 Engine</span>
+    </header>
+
+    <section class="studio-grid">
+      <article class="studio-card">
+        <h2>1. Wearer Portrait</h2>
+        <div class="preview-frame" id="personPreviewBox"><span>Upload full/3-quarter person photo</span></div>
+        <input type="file" id="personInput" accept="image/png,image/jpeg,image/webp" />
+      </article>
+
+      <article class="studio-card">
+        <h2>2. Target Pakistani Outfit</h2>
+        <div class="preview-frame" id="garmentPreviewBox"><span>Upload kameez / kurta / suit image</span></div>
+        <input type="file" id="garmentInput" accept="image/png,image/jpeg,image/webp" />
+      </article>
+
+      <article class="studio-card">
+        <h2>3. 768&times;1024 Try-On Output</h2>
+        <div class="preview-frame" id="resultPreviewBox"><span>Preprocess &amp; queue E7 try-on</span></div>
+      </article>
+    </section>
+
+    <section class="studio-card controls-bar">
+      <input type="text" id="promptInput" placeholder="e.g., Pakistani navy embroidered long shalwar kameez" style="flex:1;padding:0.55rem;" />
+      <select id="categorySelect" style="padding:0.55rem;">
+        <option value="full_outfit">Full Traditional Outfit</option>
+        <option value="upper_kameez">Upper Kameez / Kurta</option>
+        <option value="lower_shalwar">Lower Shalwar / Trouser</option>
+      </select>
+      <label><input type="checkbox" id="dupattaToggle" checked /> Dupatta-Aware Mask</label>
+      <button class="btn-primary" id="runTryOnBtn" type="button">Validate &amp; Submit Try-On</button>
+    </section>
+
+    <p class="status-banner" id="statusBanner">Status: Idle — waiting for person &amp; garment uploads.</p>
+  </main>
+  <script type="module" src="./dist/app.js"></script>
+</body>
+</html>
