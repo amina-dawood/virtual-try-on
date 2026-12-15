@@ -1,0 +1,3 @@
+# Training-path experiments intentionally share the pinned IDM-VTON inference family.
+# Install PyTorch using the CUDA-compatible build provided by the runtime.
+-r inference.txt
