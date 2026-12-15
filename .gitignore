@@ -43,7 +43,8 @@ kaggle.json
 checkpoints/
 ckpt/
 weights/
-models/
+models/weights/
+models/checkpoints/
 
 # Hugging Face / model caches
 .cache/
