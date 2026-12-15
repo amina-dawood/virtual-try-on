@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate repository continuity files and guard against common ML-repo mistakes."""
+"""Validate repository continuity files and guard against committing model weights or secrets."""
 
 from pathlib import Path
 
@@ -10,14 +10,18 @@ REQUIRED = [
     ".gitignore",
     "docs/architecture.md",
     "docs/dataset-specification.md",
+    "docs/decision-log.md",
     "docs/evaluation-protocol.md",
     "docs/experiment-roadmap.md",
+    "docs/scrum-backlog.md",
     "notebooks/preprocessing/PKVTON_IDM_Preprocessing_Colab_v4_100_Samples.ipynb",
-    "notebooks/validation/PKVTON_Kaggle_Dataset_Smoke_Test_v1.ipynb",
-    "notebooks/inference/PKVTON_Kaggle_Pretrained_IDM_Inference_Smoke_Test_v1.ipynb",
-    "notebooks/inference/PKVTON_Kaggle_Pretrained_Failure_Analysis_v1.ipynb",
-    "notebooks/training/PKVTON_Kaggle_Tiny_Training_Path_Smoke_Test_v1.ipynb",
-    "notebooks/evaluation/PKVTON_Kaggle_Fixed_Benchmark_v2.ipynb",
+    "notebooks/preprocessing/PKVTON_Phase2_Curation_Preprocess.ipynb",
+    "notebooks/inference/PKVTON_Phase1_HighRes_Test.ipynb",
+    "notebooks/training/PKVTON_E5_Fine_Tuning.ipynb",
+    "notebooks/training/PKVTON_E6_DualLoRA_Train_Eval.ipynb",
+    "notebooks/training/PKVTON_E7_AntiShortcut_Train_Eval.ipynb",
+    "backend/app/main.py",
+    "frontend/src/app.ts",
 ]
 
 FORBIDDEN_NAMES = {
@@ -45,7 +49,7 @@ if missing:
 
 unsafe = []
 for path in ROOT.rglob("*"):
-    if not path.is_file():
+    if not path.is_file() or ".git" in path.parts:
         continue
     rel = path.relative_to(ROOT)
     if path.name in FORBIDDEN_NAMES or path.suffix.lower() in FORBIDDEN_SUFFIXES:
