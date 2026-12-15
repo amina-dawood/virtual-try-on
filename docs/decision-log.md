@@ -41,3 +41,26 @@
 **Decision:** Use deterministic Fixed Benchmark V2 and keep inputs/seeds/settings unchanged for later comparisons.
 
 **Reason:** Prevent cherry-picking and make ablation claims defensible.
+## D-008 — Native 768x1024 inference with soft-feathered pixel paste-back
+
+**Decision:** Run evaluation at native `768x1024` (`30` steps, `CFG=2.0`) with `3 px` mask erosion and `sigma=4.0` Gaussian alpha paste-back.
+
+**Reason:** Preserves >99.98% of original face, hair, hand, and footwear pixels (`Outside-Mask MAE = 0.00009-0.00011`).
+
+## D-009 — Enforce perceptual-hash leak removal and strict RGB>=252 hole threshold
+
+**Decision:** Drop all training pairs within `dHash <= 0.12` of `bench_test` (`6` leaks removed) and detect internal garment cutout holes strictly at `RGB >= 252` before Telea inpainting (`512` cloths repaired).
+
+**Reason:** Lower thresholds (`RGB >= 245`) falsely flagged ivory/cream Pakistani fabrics as holes; removing near-duplicate leaks ensures honest generalization metrics.
+
+## D-010 — Replace symmetric Dual-LoRA (E6) with Asymmetric Dual-LoRA + Cloth-Only Warp/Hole Augmentation (E7)
+
+**Decision:** Warm-start from `e5_best.pt`, freeze `encoder_hid_proj`, constrain `GarmentUNet` LoRA to `r=8, lr=2e-5` while keeping `Try-On UNet` LoRA at `r=16, lr=5e-5`, and apply cloth-only affine/TPS warps + synthetic white hole dropout (without horizontal flips).
+
+**Evidence:** 4-way surgical ablation on `Unpaired #2` and `#7` proved that co-activating symmetric `r=16` LoRAs on pixel-aligned pairs created an `(x, y)` coordinate copy-paste shortcut that collapsed extended arms and stamped white holes.
+
+## D-011 — Decoupled FastAPI preprocessing service and TypeScript/CSS Try-On Studio
+
+**Decision:** Upgrade the preliminary D1 single-file Gradio sketch into a typed Python/FastAPI REST backend (`backend/`) and modular TypeScript/CSS frontend (`frontend/`).
+
+**Reason:** Cleanly decouples `768x1024` input validation, Pakistani prompt cleanup, and `dupatta_mask` preprocessing from asynchronous GPU worker execution for D2 and Semester 8.
